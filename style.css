@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 30% 50%, #ff0000 0%, #080808 60%);
+  font-family: 'Poppins', sans-serif;
+}
+
+.container { perspective: 1000px; }
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 50, 50, 0.4);
+  border-radius: 20px;
+  box-shadow:
+    0 0 30px rgba(255, 0, 0, 0.45),
+    inset 0 0 20px rgba(255, 0, 0, 0.3);
+  backdrop-filter: blur(15px);
+  width: 300px;
+  text-align: center;
+  padding: 2.5rem 1rem;
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+  animation: glow 3s ease-in-out infinite;
+}
+
+h1 {
+  margin: 0;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255,0,0,0.8);
+  font-size: 1.5rem;
+}
+
+p {
+  color: rgba(255, 180, 180, 0.9);
+  margin-bottom: 2rem;
+  letter-spacing: 0.5px;
+}
+
+.social {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.social a img {
+  width: 42px;
+  height: 42px;
+  margin: 6px;
+  filter: invert(28%) sepia(97%) saturate(2690%)
+    hue-rotate(356deg) brightness(97%) contrast(102%);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.social a:hover img {
+  transform: scale(1.25);
+  filter: drop-shadow(0 0 10px red);
+}
+
+@keyframes glow {
+  0%,100% { box-shadow: 0 0 15px rgba(255,0,0,0.5); }
+  50% { box-shadow: 0 0 35px rgba(255,0,0,0.8); }
+}
